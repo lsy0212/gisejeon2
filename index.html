@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인류 문명과 기술의 역사 - 전 슬라이드 97문항</title>
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border-color: #30363d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --accent-pink: #ff7b9c;
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-red: #f85149;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      color: var(--accent-pink);
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent-blue);
+      background-color: #282e36;
+    }
+
+    button.active {
+      background-color: rgba(255, 123, 156, 0.15);
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+      font-weight: 600;
+    }
+
+    .btn-accent {
+      background-color: rgba(88, 166, 255, 0.12);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .stats-bar {
+      max-width: 900px;
+      margin: 16px auto 0;
+      padding: 12px 18px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .stats-bar span strong {
+      color: var(--accent-pink);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .question-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .question-card.correct-card {
+      border-color: rgba(63, 185, 80, 0.6);
+    }
+
+    .question-card.wrong-card {
+      border-color: rgba(248, 81, 73, 0.6);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+    }
+
+    .q-badge {
+      background-color: rgba(255, 123, 156, 0.14);
+      color: var(--accent-pink);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .q-slide {
+      color: var(--text-secondary);
+    }
+
+    .q-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .blank-box {
+      display: inline-block;
+      min-width: 80px;
+      border-bottom: 2px solid var(--accent-pink);
+      color: var(--accent-pink);
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background-color: #161d27;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.selected-correct {
+      background-color: rgba(63, 185, 80, 0.16);
+      border-color: var(--accent-green);
+      color: #aff5b4;
+    }
+
+    .option-btn.selected-wrong {
+      background-color: rgba(248, 81, 73, 0.16);
+      border-color: var(--accent-red);
+      color: #ffdcd7;
+    }
+
+    .option-btn.reveal-correct {
+      border-color: var(--accent-green);
+      background-color: rgba(63, 185, 80, 0.08);
+    }
+
+    .opt-num {
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 20px;
+    }
+
+    .explanation {
+      margin-top: 15px;
+      padding: 13px 15px;
+      background-color: var(--bg-tertiary);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation strong {
+      color: var(--accent-blue);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>🏛️ 인류 문명과 기술의 역사 (전 슬라이드 97문항)</h1>
+      <p class="subtitle">2p ~ 98p 슬라이드 1:1 매칭 · 핑크색 핵심 키워드 중심 5지선다·빈칸 객관식</p>
+    </div>
+    <div class="action-group">
+      <button class="btn-accent" id="btnShuffle">🔀 문제 섞기</button>
+      <button class="btn-accent" id="btnWrongOnly">❌ 오답만 보기</button>
+      <button id="btnReset">🔄 초기화</button>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <span>진행: <strong id="statSolved">0</strong> / <strong id="statTotal">97</strong></span>
+  <span>정답: <strong id="statCorrect" style="color: var(--accent-green);">0</strong> | 오답: <strong id="statWrong" style="color: var(--accent-red);">0</strong></span>
+  <span>정답률: <strong id="statRate">0%</strong></span>
+</div>
+
+<main id="quizContainer"></main>
+
+<script>
+const questions = [
+  {
+    id: 1, slide: "Slide 2", topic: "옷과 바느질 발명",
+    q: "귀 있는 바늘과 실을 이용한 '옷과 바느질의 발명'이 인류 생존에 기여한 핵심 기능으로 가장 적절한 것은?",
+    options: ["몸 에너지 관리 기술", "계급 사회의 신분 표식", "원거리 해상 교역의 화폐", "토템 제례의 유일한 매개체", "잉여 곡물 저장을 위한 포장재"],
+    answer: 0,
+    exp: "바느질과 정교한 의류 겹쳐입기는 체온 유지를 통해 불필요한 에너지 소모를 줄이는 '몸 에너지 관리 기술'입니다."
+  },
+  {
+    id: 2, slide: "Slide 3", topic: "고성능 재료, 흑요석",
+    q: "석기시대 집단적으로 제작·유통된 고성능 재료 '흑요석'에 대한 설명으로 옳지 않은 것은?",
+    options: ["절삭력이 매우 탁월하다.", "박편 제작이 용이하다.", "충격에 강해 내구성이 뛰어나다.", "19세기에 수술용 칼의 재료로도 사용되었다.", "석기시대 상품으로 제작되었다."],
+    answer: 2,
+    exp: "흑요석은 절삭력이 탁월하고 박편 제작이 쉽지만, 깨지기 쉬워 '내구성'이 단점입니다."
+  },
+  {
+    id: 3, slide: "Slide 4", topic: "털 고르기: 영장류의 그루밍",
+    q: "영장류의 사회적 그루밍(털 고르기)이 대규모 집단 형성에 한계를 가지는 이유로 옳지 않은 것은?",
+    options: ["하루 중 그루밍에 투자할 수 있는 시간적 제약", "채집·수렵 등 생존 활동과의 균형 문제", "일대일 접촉 방식에 따른 관계 형성 수의 한계", "신화적 세계관의 부재로 인한 문자 기록 불가", "침팬지(65) 등 종별 적정 집단 규모의 한계"],
+    answer: 3,
+    exp: "영장류의 사회적 그루밍 한계는 시간적 제약, 생존 활동 균형, 일대일 접촉의 관계 한계 때문입니다."
+  },
+  {
+    id: 4, slide: "Slide 5", topic: "언어와 던바의 수: 150명",
+    q: "영국 인류학자 로빈 던바가 제시한 가설로, 인간이 '언어'를 사용하여 관리할 수 있는 사회적 관계망의 한계 인원수는?",
+    options: ["15명", "50명", "150명", "500명", "1,500명"],
+    answer: 2,
+    exp: "던바의 수(Dunbar's Number)는 150명(부족)이며, 내부적으로 절친·가족(5), 대가족(15), 씨족(50)의 층위를 가집니다."
+  },
+  {
+    id: 5, slide: "Slide 6", topic: "언어 & 뒷담화",
+    q: "원시 인류의 캠프파이어 모임에서 '일상적인 대화와 뒷담화'가 수행한 사회적 역할로 가장 적절한 것은?",
+    options: ["정보 공유와 평판 형성·전파, 배제와 동조 압력을 통한 집단 규범 강화", "설형 문자를 이용한 국가 세금 징수 대장 작성", "외부 제국과의 무역 협정 체결 및 관세 부과", "왕권 신수설을 정당화하는 공식 연대기 편찬", "토테미즘을 폐지하고 유일신 교리를 전파하는 수단"],
+    answer: 0,
+    exp: "언어와 뒷담화는 정보 공유, 평판 형성과 전파, 배제와 동조 압력을 통해 집단의 규칙과 규범을 자연스럽게 강화했습니다."
+  },
+  {
+    id: 6, slide: "Slide 7", topic: "잉여 수렵시대를 연 호모 사피엔스",
+    q: "다음 빈칸에 들어갈 핵심 개념은?\\n\\n\"기술과 협력을 통해 부양능력이 확장되면서 발생한 [ (   ) ]은(는) 사치, 장식, 예술, 장례, 종교와 같은 창발적 문화를 낳았다.\"",
+    options: ["잉여(Surplus)", "간헐성(Intermittency)", "분권화(Decentralization)", "사행천(Meandering)", "파편화(Fragmentation)"],
+    answer: 0,
+    exp: "부양능력 확장이 낳은 '잉여(Surplus)'는 사치, 의례, 신화 등 사회적 기술의 창발을 이끌어 집단의 성장과 결속력을 높였습니다."
+  },
+  {
+    id: 7, slide: "Slide 8", topic: "사치(奢侈)",
+    q: "강의에서 정의한 인류학적 의미의 '사치(奢侈)'에 해당하는 설명으로 가장 적절한 것은?",
+    options: ["큰 사람(리더, 君子)으로 인정받기 위한 행위 혹은 실제보다 더 크게 보이려는 행위", "기근에 대비해 곡물을 지하 창고에 비축하는 생존 행위", "외부 적군의 침입을 막기 위해 성벽을 축조하는 군사 행위", "사후 세계의 심판을 피하기 위해 재산을 버리는 금욕 행위", "하급 노동 신들의 반란을 진압하기 위한 제례 행위"],
+    answer: 0,
+    exp: "사치(奢侈)는 큰 사람(리더, 君子)으로 인정받기 위한 행위이거나 실제보다 더 크게 보이려는 과시적 행위입니다."
+  },
+  {
+    id:
